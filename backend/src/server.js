@@ -1,10 +1,17 @@
 import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
+import connectToDB from "./config/db/connectTODB.js";
+import errorMiddleware from "./middlewares/errorMiddleware.js";
+import authRoutes from "./routes/authRouter.js";
 const app = express();
+connectToDB();
+app.use(express.json());
+app.use(errorMiddleware);
 app.get("/health", (req, res) => {
   res.send({ success: true, message: "server is running perfectly" });
 });
+app.use("/api/v1/auth", authRoutes);
 
 const PORT = process.env.PORT || 4400;
 

@@ -4,9 +4,12 @@ import express from "express";
 import connectToDB from "./config/db/connectTODB.js";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
 import authRoutes from "./routes/authRouter.js";
+import cookieParser from "cookie-parser";
+
 const app = express();
 connectToDB();
 app.use(express.json());
+app.use(cookieParser());
 app.use(errorMiddleware);
 app.get("/health", (req, res) => {
   res.send({ success: true, message: "server is running perfectly" });

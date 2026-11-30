@@ -1,10 +1,9 @@
 import mongoose from "mongoose";
-const MONGO_URL =
-  process.env.MONGO_URL || "mongodb://localhost:27017/freelancing-platform";
 async function connectToDB() {
   try {
     const MONGO_URL =
       process.env.MONGO_URL || "mongodb://localhost:27017/freelancing-platform";
+    console.log(MONGO_URL);
     await mongoose.connect(MONGO_URL);
     console.log("databased connect successfully");
   } catch (err) {

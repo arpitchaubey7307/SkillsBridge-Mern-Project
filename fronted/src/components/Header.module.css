@@ -1,0 +1,130 @@
+.header {
+  width: 100%;
+  height: 76px;
+  padding: 0 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #ffffff;
+  border: 1px solid #e8e7ed;
+  border-radius: 18px;
+
+  box-sizing: border-box;
+  font-family: Inter, sans-serif;
+}
+
+/* Logo */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logoIcon {
+  font-size: 32px;
+  font-weight: 900;
+  color: #6028d7;
+  line-height: 1;
+  transform: skew(-10deg);
+}
+
+.logoText {
+  font-size: 19px;
+  font-weight: 800;
+  color: #171421;
+  letter-spacing: -0.8px;
+}
+
+/* Navigation */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #24212c;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover {
+  color: #6028d7;
+}
+
+/* Actions */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.loginBtn {
+  text-decoration: none;
+  color: #201d29;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.signupBtn {
+  text-decoration: none;
+  color: white;
+  background: #6028d7;
+
+  padding: 11px 20px;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+.signupBtn:hover {
+  background: #4d1db8;
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .header {
+    height: 68px;
+    padding: 0 20px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .actions {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .header {
+    padding: 0 14px;
+  }
+
+  .logoText {
+    font-size: 17px;
+  }
+
+  .signupBtn {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  .loginBtn {
+    font-size: 12px;
+  }
+}

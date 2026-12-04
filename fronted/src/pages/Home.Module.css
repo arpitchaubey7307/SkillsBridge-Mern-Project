@@ -1,0 +1,427 @@
+.home {
+    min-height: 100vh;
+    background: #ffffff;
+    padding: 16px;
+    font-family: Inter, sans-serif;
+    box-sizing: border-box;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 590px;
+    padding: 60px 48px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    border: 1px solid #e9e7ef;
+    border-radius: 20px;
+
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(20, 15, 40, 0.04);
+}
+
+/* Left Content */
+
+.heroContent {
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 13px;
+    border-radius: 30px;
+
+    background: #f3edff;
+    color: #6028d7;
+
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.heroContent h1 {
+    font-size: clamp(38px, 4vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    font-weight: 800;
+
+    color: #151321;
+    margin: 0;
+}
+
+.heroContent h1 span {
+    color: #6028d7;
+}
+
+.description {
+    color: #686575;
+    font-size: 16px;
+    line-height: 1.8;
+
+    max-width: 420px;
+    margin: 20px 0 26px;
+}
+
+/* Buttons */
+
+.heroButtons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.primaryBtn,
+.secondaryBtn {
+    height: 48px;
+    padding: 0 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border-radius: 10px;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.primaryBtn {
+    background: #6028d7;
+    color: #fff;
+}
+
+.primaryBtn:hover {
+    background: #4d1db8;
+    transform: translateY(-2px);
+}
+
+.primaryBtn span {
+    font-size: 20px;
+}
+
+.secondaryBtn {
+    color: #282335;
+    border: 1px solid #cfc4e9;
+    background: #fff;
+}
+
+.secondaryBtn:hover {
+    border-color: #6028d7;
+    color: #6028d7;
+}
+
+/* Statistics */
+
+.stats {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    margin-top: 40px;
+}
+
+.statItem h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #171421;
+    margin: 0 0 5px;
+}
+
+.statItem p {
+    font-size: 12px;
+    color: #777382;
+    margin: 0;
+}
+
+/* Right Illustration */
+
+.heroVisual {
+    position: relative;
+    height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.backgroundShape {
+    position: absolute;
+
+    width: 300px;
+    height: 320px;
+
+    background: #e8dafa;
+    border-radius: 45% 40% 35% 45%;
+
+    transform: rotate(-8deg);
+}
+
+/* Images */
+
+.mainImage {
+    position: absolute;
+    z-index: 1;
+
+    width: 245px;
+    height: 320px;
+
+    left: 23%;
+    top: 12%;
+
+    overflow: hidden;
+    border-radius: 110px 110px 25px 25px;
+    background: #d9d1e9;
+}
+
+.mainImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.secondImage {
+    position: absolute;
+    z-index: 2;
+
+    width: 145px;
+    height: 175px;
+
+    right: 5%;
+    bottom: 5%;
+
+    overflow: hidden;
+    border-radius: 25px;
+
+    border: 6px solid #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.secondImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Floating Cards */
+
+.developerCard,
+.completedCard {
+    position: absolute;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 16px;
+
+    background: #fff;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px rgba(30, 20, 60, 0.10);
+}
+
+.developerCard {
+    left: 0;
+    top: 23%;
+}
+
+.completedCard {
+    left: 8%;
+    bottom: 8%;
+}
+
+.developerCard h4,
+.completedCard h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #171421;
+    margin: 0 0 5px;
+}
+
+.developerCard p,
+.completedCard p {
+    font-size: 11px;
+    color: #777382;
+    margin: 0;
+}
+
+.checkIcon,
+.successIcon {
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.checkIcon {
+    color: #6028d7;
+    background: #f0eaff;
+}
+
+.successIcon {
+    color: #fff;
+    background: #10ad72;
+}
+
+/* Decorative */
+
+.sparkle {
+    position: absolute;
+    top: 5%;
+    right: 8%;
+
+    font-size: 45px;
+    color: #6028d7;
+    transform: rotate(20deg);
+}
+
+.smallCircle {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+
+    background: #a783f0;
+    border-radius: 50%;
+
+    right: 0;
+    top: 40%;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .hero {
+        padding: 45px 30px;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stats {
+        gap: 30px;
+    }
+
+    .mainImage {
+        width: 200px;
+        height: 280px;
+    }
+
+    .secondImage {
+        width: 120px;
+        height: 150px;
+    }
+
+    .completedCard {
+        left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .home {
+        padding: 10px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 25px 25px;
+    }
+
+    .heroContent {
+        max-width: 100%;
+    }
+
+    .heroContent h1 {
+        font-size: 42px;
+    }
+
+    .heroVisual {
+        height: 380px;
+        margin-top: 30px;
+    }
+
+    .mainImage {
+        left: 25%;
+    }
+
+    .stats {
+        justify-content: space-between;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 35px 18px;
+    }
+
+    .heroContent h1 {
+        font-size: 36px;
+        letter-spacing: -1.5px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .heroButtons {
+        flex-wrap: wrap;
+    }
+
+    .primaryBtn,
+    .secondaryBtn {
+        padding: 0 15px;
+        font-size: 12px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .statItem h3 {
+        font-size: 18px;
+    }
+
+    .statItem p {
+        font-size: 10px;
+    }
+
+    .heroVisual {
+        height: 330px;
+    }
+
+    .mainImage {
+        width: 175px;
+        height: 240px;
+        left: 22%;
+    }
+
+    .secondImage {
+        width: 105px;
+        height: 125px;
+    }
+
+    .developerCard {
+        left: -8px;
+    }
+
+    .completedCard {
+        left: -8px;
+        bottom: 3%;
+    }
+}

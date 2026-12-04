@@ -2,7 +2,8 @@ import mongoose from "mongoose";
 const freelancerSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "users" },
-    bio: { type: [String], default: [] },
+    bio: { type: String },
+    skills: { type: [String], default: [] },
     hourlyRate: { type: Number },
     experience: { type: String },
     Project: { type: [{ link: String, default: String }], default: [] },

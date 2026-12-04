@@ -1,0 +1,427 @@
+.page {
+  min-height: calc(100vh - 70px);
+  background: #ffffff;
+  color: #171421;
+  font-family: "Inter", sans-serif;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Hero */
+
+.hero {
+  text-align: center;
+  padding: 64px 0 48px;
+  border-bottom: 1px solid #e9e6ef;
+}
+
+.eyebrow {
+  color: #6028d7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  margin: 16px 0 12px;
+  line-height: 1.2;
+}
+
+.hero h1 span {
+  color: #6028d7;
+}
+
+.hero > p {
+  color: #777381;
+  font-size: 14px;
+  margin: 0 auto;
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+.searchBox {
+  width: 100%;
+  max-width: 650px;
+  height: 54px;
+  margin: 28px auto 0;
+  padding: 6px 7px 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e9e6ef;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.searchBox > svg {
+  color: #898592;
+  flex-shrink: 0;
+}
+
+.searchBox input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #171421;
+  background: transparent;
+}
+
+.searchBox input::placeholder {
+  color: #aaa6b2;
+}
+
+.searchBox button {
+  height: 40px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 7px;
+  background: #6028d7;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.searchBox button:hover {
+  background: #5120bd;
+}
+
+.popularSearches {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 17px;
+  flex-wrap: wrap;
+}
+
+.popularSearches span {
+  font-size: 12px;
+  color: #898592;
+}
+
+.popularSearches button {
+  border: none;
+  background: transparent;
+  color: #6028d7;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Talent section */
+
+.talentSection {
+  padding: 38px 0 70px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.sectionHeader h2 {
+  font-size: 21px;
+  font-weight: 650;
+  margin: 0 0 6px;
+}
+
+.sectionHeader p {
+  margin: 0;
+  font-size: 13px;
+  color: #898592;
+}
+
+.resultCount {
+  font-size: 12px;
+  color: #777381;
+}
+
+.filters {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 24px 0;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filterButton {
+  white-space: nowrap;
+  padding: 9px 15px;
+  border: 1px solid #e9e6ef;
+  border-radius: 7px;
+  background: white;
+  color: #625e6d;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.filterButton:hover {
+  border-color: #6028d7;
+  color: #6028d7;
+}
+
+.activeFilter {
+  background: #6028d7;
+  border-color: #6028d7;
+  color: white;
+}
+
+.activeFilter:hover {
+  background: #5120bd;
+  color: white;
+}
+
+/* Freelancer cards */
+
+.freelancerList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.freelancerCard {
+  border: 1px solid #e9e6ef;
+  border-radius: 9px;
+  padding: 22px;
+  background: white;
+  transition: border-color 0.15s ease;
+}
+
+.freelancerCard:hover {
+  border-color: #cfc1ef;
+}
+
+.profileTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 9px;
+  background: #f0eafd;
+  color: #6028d7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profileInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nameRow h3 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0;
+}
+
+.verified {
+  color: #6028d7;
+}
+
+.role {
+  font-size: 13px;
+  color: #625e6d;
+  margin: 4px 0;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #898592;
+  font-size: 11px;
+}
+
+.profileArrow {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e9e6ef;
+  background: white;
+  color: #777381;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.profileArrow:hover {
+  color: #6028d7;
+  border-color: #6028d7;
+}
+
+.bio {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #777381;
+  margin: 19px 0 14px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skills span {
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: #f7f5fa;
+  color: #625e6d;
+  font-size: 11px;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f0edf4;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.stats span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #777381;
+}
+
+.star {
+  color: #e7a329;
+  fill: #e7a329;
+}
+
+.available {
+  color: #198754 !important;
+}
+
+.unavailable {
+  color: #b7791f !important;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.actions strong {
+  font-size: 13px;
+  font-weight: 650;
+  color: #171421;
+}
+
+.viewButton {
+  text-decoration: none;
+  padding: 9px 14px;
+  border: 1px solid #6028d7;
+  border-radius: 7px;
+  color: #6028d7;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.15s ease;
+}
+
+.viewButton:hover {
+  background: #6028d7;
+  color: white;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 45px 0 35px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .searchBox {
+    height: 50px;
+  }
+
+  .searchBox button {
+    padding: 0 14px;
+  }
+
+  .sectionHeader h2 {
+    font-size: 19px;
+  }
+
+  .freelancerCard {
+    padding: 17px;
+  }
+
+  .cardFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 420px) {
+  .stats {
+    gap: 12px;
+  }
+
+  .popularSearches {
+    gap: 10px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
+}

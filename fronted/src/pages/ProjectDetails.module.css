@@ -1,0 +1,434 @@
+.page {
+  min-height: 100vh;
+  padding: 16px;
+  background: #ffffff;
+  color: #171421;
+  font-family: Inter, sans-serif;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 0 15px;
+}
+
+/* Back Link */
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #777382;
+  text-decoration: none;
+
+  font-size: 12px;
+  font-weight: 550;
+
+  margin-bottom: 25px;
+}
+
+.backLink:hover {
+  color: #6028d7;
+}
+
+/* Project Header */
+
+.projectHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  padding-bottom: 25px;
+  border-bottom: 1px solid #eeeaf3;
+  margin-bottom: 25px;
+}
+
+.categoryBadge {
+  display: inline-block;
+  padding: 6px 10px;
+
+  background: #f2edff;
+  color: #6028d7;
+
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+
+  margin-bottom: 12px;
+}
+
+.headingContent h1 {
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+
+  margin: 0 0 13px;
+  line-height: 1.4;
+}
+
+.postMeta {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: #888493;
+  font-size: 11px;
+}
+
+.postMeta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  color: #c6c1ce;
+}
+
+.bookmarkButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  background: white;
+  border: 1px solid #e9e6ef;
+  border-radius: 8px;
+
+  color: #777382;
+  cursor: pointer;
+}
+
+.bookmarkButton:hover {
+  color: #6028d7;
+  border-color: #6028d7;
+}
+
+/* Main Layout */
+
+.detailsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 22px;
+  align-items: start;
+}
+
+.mainColumn,
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Content Cards */
+
+.contentCard {
+  padding: 23px;
+
+  border: 1px solid #e9e6ef;
+  border-radius: 10px;
+  background: white;
+}
+
+.contentCard h2 {
+  font-size: 16px;
+  font-weight: 750;
+  margin: 0 0 18px;
+}
+
+.description p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #6f6b79;
+  margin: 0 0 13px;
+}
+
+.description p:last-child {
+  margin-bottom: 0;
+}
+
+.sectionSubtitle {
+  color: #888493;
+  font-size: 11px;
+  margin: -9px 0 16px;
+}
+
+/* Skills */
+
+.skillsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skillsList span {
+  padding: 8px 12px;
+
+  background: #f6f4f9;
+  border: 1px solid #efecf3;
+  border-radius: 6px;
+
+  color: #555263;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Information Grid */
+
+.informationGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.infoItem > span {
+  font-size: 11px;
+  color: #888493;
+}
+
+.infoItem strong {
+  font-size: 12px;
+  font-weight: 650;
+  color: #292535;
+  text-transform: capitalize;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e6a23c;
+}
+
+/* Budget Card */
+
+.budgetCard {
+  padding: 22px;
+
+  border: 1px solid #e9e6ef;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.budgetLabel {
+  color: #888493;
+  font-size: 11px;
+}
+
+.budgetCard > h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 9px 0;
+}
+
+.budgetType {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #777382;
+  font-size: 11px;
+}
+
+.deadlineBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 15px 0;
+  margin: 19px 0;
+
+  border-top: 1px solid #eeeaf3;
+  border-bottom: 1px solid #eeeaf3;
+
+  color: #6028d7;
+}
+
+.deadlineBox div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.deadlineBox span {
+  color: #888493;
+  font-size: 10px;
+}
+
+.deadlineBox strong {
+  color: #292535;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Apply Button */
+
+.applyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  height: 45px;
+
+  background: #6028d7;
+  color: white;
+
+  border: none;
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.applyButton:hover {
+  background: #4d1db8;
+}
+
+.applyArrow {
+  transform: rotate(135deg);
+}
+
+.applyNote {
+  text-align: center;
+  font-size: 10px;
+  color: #96919f;
+  margin: 12px 0 0;
+}
+
+/* Client Card */
+
+.clientCard {
+  padding: 21px;
+
+  border: 1px solid #e9e6ef;
+  border-radius: 10px;
+  background: white;
+}
+
+.clientCard h3 {
+  font-size: 14px;
+  font-weight: 750;
+  margin: 0 0 18px;
+}
+
+.clientInfo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.clientAvatar {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f1ebff;
+  color: #6028d7;
+
+  border-radius: 50%;
+}
+
+.clientInfo div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.clientInfo strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.clientInfo span {
+  font-size: 10px;
+  color: #888493;
+}
+
+.clientFooter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border-top: 1px solid #eeeaf3;
+  padding-top: 14px;
+  margin-top: 17px;
+
+  color: #777382;
+  font-size: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .detailsLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .sideColumn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 10px;
+  }
+
+  .container {
+    margin-top: 25px;
+    padding: 0 5px;
+  }
+
+  .headingContent h1 {
+    font-size: 21px;
+  }
+
+  .projectHeader {
+    gap: 12px;
+  }
+
+  .postMeta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .contentCard {
+    padding: 17px;
+  }
+
+  .sideColumn {
+    grid-template-columns: 1fr;
+  }
+
+  .informationGrid {
+    gap: 18px;
+  }
+
+  .budgetCard > h2 {
+    font-size: 23px;
+  }
+}

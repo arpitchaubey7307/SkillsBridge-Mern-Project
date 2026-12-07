@@ -6,6 +6,7 @@ async function createProject(req, res) {
     client: userId,
     title,
     description,
+    deadline,
     budget,
     requiredSkills,
   });

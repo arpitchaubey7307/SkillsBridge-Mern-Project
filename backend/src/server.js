@@ -2,12 +2,12 @@ import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 import connectToDB from "./config/db/connectTODB.js";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
 import authRoutes from "./routes/authRouter.js";
 import freelancerRoutes from "./routes/freelancerRoutes.js";
 import projectRoutes from "./routes/projectRoutes.js";
-import cookieParser from "cookie-parser";
 
 const app = express();
 connectToDB();

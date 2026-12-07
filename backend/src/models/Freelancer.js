@@ -9,6 +9,8 @@ const freelancerSchema = new mongoose.Schema(
     Project: { type: [{ link: String, default: String }], default: [] },
     ProfilePic: String,
     resume: String,
+    location: String,
+    expertise: String,
   },
   { timestamps: true },
 );

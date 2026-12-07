@@ -44,7 +44,12 @@ async function login(req, res) {
       .status(400)
       .send({ success: false, message: "email or password is invalid" });
   }
-  const jwtPayload = { UserId: userData._id, role: userData.role };
+  const jwtPayload = {
+    name: userData.name,
+    email: userData.email,
+    UserId: userData._id,
+    role: userData.role,
+  };
   const token = jwt.sign(jwtPayload, process.env.Jwt_SECRET, {
     expiresIn: process.env.Jwt_EXPIRY,
   });
@@ -55,11 +60,19 @@ async function login(req, res) {
     secure: isProduction,
     sameSite: isProduction ? "none" : "lax",
   });
+  return res.send({
+    success: true,
+    message: "login successfully",
+    data: jwtPayload,
+  });
 }
 // async function login(req, res) {}
 async function logout(req, res) {
   res.clearCookie("token");
-  return res.send({ success: true, message: "logout successfully" });
+  return res.send({
+    success: true,
+    message: "logout successfully",
+  });
 }
 async function getme(req, res) {
   res.send({ success: true, message: "success", data: req.user });

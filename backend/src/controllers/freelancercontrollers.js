@@ -2,7 +2,8 @@ import freelancerModel from "../models/Freelancer.js";
 import userModel from "../models/User.js";
 
 async function activefreelancer(req, res) {
-  const { userId, bio, skills, hourlyRate, experience, project } = req.body;
+  const { bio, skills, hourlyRate, experience, project } = req.body;
+  const { userId } = req.user;
   const { profilepic, resume } = req.files;
   const newfreelancer = new freelancerModel({
     user: userId,
@@ -11,8 +12,8 @@ async function activefreelancer(req, res) {
     hourlyRate,
     experience,
     project,
-    profilepic,
-    resume,
+    profilepic: profilepic.filename,
+    resume: resume.filename,
   });
   const newfreelancerdata = await newfreelancer.save();
   await userModel.findByIdAndUpdate(userId, { role: "freelancer" });
@@ -28,4 +29,12 @@ async function getfreelancerprofile(req, res) {
 
   return res.send({ success: true, message: "success", data: freelancerData });
 }
-export { activefreelancer, getfreelancerprofile };
+async function getAllFreelancers(req, res) {
+  const AllFreelancers = await freelancerModel.find();
+  return res.send({
+    success: true,
+    message: "Success",
+    data: AllFreelancers,
+  });
+}
+export { activefreelancer, getfreelancerprofile, getAllFreelancers };

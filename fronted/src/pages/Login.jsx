@@ -1,7 +1,33 @@
 import React, { useState } from "react";
 import styles from "./Login.module.css";
+import { useUser } from "../context/UserContext";
+// import { login } from "../../../backend/src/controllers/authControllers";
 
 const Login = () => {
+  const { login } = useUser();
+  const [data, setData] = useState({
+    email: "",
+    password: "",
+  });
+  const [isShowPassword, setIsShowPassword] = useState(false);
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+    setData({ ...data, [name]: value });
+  }
+  function toggleShowPassword() {
+    setIsShowPassword(!isShowPassword);
+  }
+
+  async function handlesubmit(e) {
+    e.preventDefault();
+    const response = await login(data);
+    if (response.success) {
+      alert("login Successfully");
+    } else {
+      alert(response.message);
+    }
+  }
   return (
     <div className={styles.loginPage}>
       {/* Left Panel */}
@@ -61,12 +87,12 @@ const Login = () => {
           <div className={styles.formHeader}>
             <span className={styles.formBadge}>WELCOME BACK</span>
 
-            <h2>Log in to Workora</h2>
+            <h2>Log in to SkillsBridge</h2>
 
             <p>Enter your credentials to access your account.</p>
           </div>
 
-          <form>
+          <form onSubmit={handlesubmit}>
             {/* Email */}
             <div className={styles.formGroup}>
               <label htmlFor="email">Email Address</label>
@@ -75,6 +101,8 @@ const Login = () => {
                 type="email"
                 id="email"
                 name="email"
+                value={data.email}
+                onChange={handleChange}
                 placeholder="you@example.com"
                 required
               />
@@ -88,11 +116,14 @@ const Login = () => {
 
               <div className={styles.passwordWrapper}>
                 <input
-                  type="password"
+                  // type="password"
                   id="password"
                   name="password"
+                  value={data.password}
+                  onChange={handleChange}
                   placeholder="Enter your password"
                   required
+                  type={isShowPassword ? "text" : "password"}
                 />
 
                 <button type="button" className={styles.showPassword}>

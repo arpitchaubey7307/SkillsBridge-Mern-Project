@@ -1,13 +1,9 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./FindWork.module.css";
 
-import {
-  Search,
-  Bookmark,
-  ArrowUpRight,
-  Clock3,
-  Wallet,
-} from "lucide-react";
+import { Search, Bookmark, ArrowUpRight, Clock3, Wallet } from "lucide-react";
+
+import api from "../api/Api.jsx";
 
 const projects = [
   {
@@ -89,18 +85,30 @@ const categories = [
 ];
 
 const FindWork = () => {
+  const [projectsData, setProjectsData] = useState([]);
+  const [loading, setLoading] = useState(false);
+  async function getProjects() {
+    setLoading(true);
+    const response = await api.get("./projects");
+    const data = response.data.data;
+    console.log(data);
+    setProjectsData(data);
+    setLoading(false);
+  }
+  useEffect(() => {
+    getProjects();
+  }, []);
+  function formatPostdate(createdDate) {
+    return createdDate;
+  }
   return (
     <div className={styles.page}>
-
       <main className={styles.container}>
-
         {/* Page Heading */}
         <section className={styles.heading}>
           <div>
             <h1>Find Projects</h1>
-            <p>
-              Explore opportunities and find your next project.
-            </p>
+            <p>Explore opportunities and find your next project.</p>
           </div>
         </section>
 
@@ -124,9 +132,7 @@ const FindWork = () => {
             <button
               key={category}
               type="button"
-              className={
-                index === 0 ? styles.activeCategory : ""
-              }
+              className={index === 0 ? styles.activeCategory : ""}
             >
               {category}
             </button>
@@ -149,33 +155,23 @@ const FindWork = () => {
 
         {/* Project List */}
         <section className={styles.projectList}>
-          {projects.map((project) => (
-            <article
-              className={styles.projectCard}
-              key={project.id}
-            >
+          {projectsData.map((project) => (
+            <article className={styles.projectCard} key={project._id}>
               <div className={styles.cardMain}>
-
                 <div className={styles.cardTop}>
-                  <span className={styles.category}>
-                    {project.category}
-                  </span>
+                  <span className={styles.category}>{project.category}</span>
 
                   {project.featured && (
-                    <span className={styles.featured}>
-                      Featured
-                    </span>
+                    <span className={styles.featured}>Featured</span>
                   )}
                 </div>
 
                 <h3>{project.title}</h3>
 
-                <p className={styles.description}>
-                  {project.description}
-                </p>
+                <p className={styles.description}>{project.description}</p>
 
                 <div className={styles.skills}>
-                  {project.skills.map((skill) => (
+                  {project.requiredskills.map((skill) => (
                     <span key={skill}>{skill}</span>
                   ))}
                 </div>
@@ -183,16 +179,14 @@ const FindWork = () => {
                 <div className={styles.projectMeta}>
                   <span>
                     <Clock3 size={14} />
-                    {project.posted}
+                    {formatPostdate(project.createdAt)}
                   </span>
 
                   <span>{project.proposals}</span>
                 </div>
-
               </div>
 
               <div className={styles.cardSide}>
-
                 <button
                   type="button"
                   className={styles.bookmark}
@@ -207,16 +201,11 @@ const FindWork = () => {
                   <small>Fixed Price</small>
                 </div>
 
-                <button
-                  type="button"
-                  className={styles.viewBtn}
-                >
+                <button type="button" className={styles.viewBtn}>
                   View Details
                   <ArrowUpRight size={15} />
                 </button>
-
               </div>
-
             </article>
           ))}
         </section>
@@ -224,7 +213,6 @@ const FindWork = () => {
         <div className={styles.pagination}>
           <button type="button">Load More Projects</button>
         </div>
-
       </main>
     </div>
   );

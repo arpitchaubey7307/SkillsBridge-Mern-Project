@@ -1,5 +1,7 @@
 import React from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import api from "../api/Api";
 import {
   Search,
   MapPin,
@@ -77,9 +79,21 @@ const freelancers = [
 ];
 
 function FindTalent() {
+  const [freelancerData, setFreelancerData] = useState([]);
+  const [loading, setLoading] = useState(false);
+  async function getFreelancers() {
+    setLoading(true);
+    const response = await api.get("/freelancer");
+    const data = response.data.data;
+    console.log(data);
+    setFreelancerData(data);
+    setLoading(false);
+  }
+  useEffect(() => {
+    getFreelancers();
+  }, []);
   return (
     <>
-
       <main className={styles.page}>
         <div className={styles.container}>
           <section className={styles.hero}>
@@ -90,8 +104,8 @@ function FindTalent() {
             </h1>
 
             <p>
-              Discover skilled freelancers and connect with people who can
-              bring your ideas to life.
+              Discover skilled freelancers and connect with people who can bring
+              your ideas to life.
             </p>
 
             <div className={styles.searchBox}>
@@ -138,20 +152,18 @@ function FindTalent() {
             </div>
 
             <div className={styles.freelancerList}>
-              {freelancers.map((freelancer) => (
-                <article className={styles.freelancerCard} key={freelancer.id}>
+              {freelancerData.map((freelancer) => (
+                <article className={styles.freelancerCard} key={freelancer._id}>
                   <div className={styles.profileTop}>
-                    <div className={styles.avatar}>
-                      {freelancer.initials}
-                    </div>
+                    <div className={styles.avatar}>{freelancer.initials}</div>
 
                     <div className={styles.profileInfo}>
                       <div className={styles.nameRow}>
-                        <h3>{freelancer.name}</h3>
+                        <h3>{freelancer.user?.name}</h3>
                         <BadgeCheck size={17} className={styles.verified} />
                       </div>
 
-                      <p className={styles.role}>{freelancer.role}</p>
+                      <p className={styles.role}>{freelancer.expertise}</p>
 
                       <div className={styles.location}>
                         <MapPin size={14} />
@@ -196,9 +208,7 @@ function FindTalent() {
                         }
                       >
                         <Clock3 size={14} />
-                        {freelancer.available
-                          ? "Available"
-                          : "Currently busy"}
+                        {freelancer.available ? "Available" : "Currently busy"}
                       </span>
                     </div>
 

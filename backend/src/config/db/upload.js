@@ -4,7 +4,7 @@ const storage = multer.diskStorage({
     cb(null, "uploads/");
   },
   filename: (req, file, cb) => {
-    const fileName = DataTransfer.now() + "-" + file.originalname;
+    const fileName = Date.now() + "-" + file.originalname;
     cb(null, fileName);
   },
 });

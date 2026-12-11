@@ -11,9 +11,7 @@ async function register(req, res) {
   }
   const userData = await userModel.findOne({ email: email });
   if (userData) {
-    return res
-      .status(400)
-      .send({ success: false, message: "user already register" });
+    res.status(400).send({ success: false, message: "user already register" });
   }
   const hashedPassword = await bcrypt.hash(password, 10);
   const newUser = new userModel({
@@ -47,7 +45,7 @@ async function login(req, res) {
   const jwtPayload = {
     name: userData.name,
     email: userData.email,
-    UserId: userData._id,
+    userId: userData._id,
     role: userData.role,
   };
   const token = jwt.sign(jwtPayload, process.env.Jwt_SECRET, {

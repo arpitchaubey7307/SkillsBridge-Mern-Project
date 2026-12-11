@@ -1,0 +1,43 @@
+.Container{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+}
+
+.imageContainer{
+    height: 50px;
+    width: 50px;
+    /* background-color: blue; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.imageContainer>img{
+    height: 50px;
+    border-radius: 50%;
+}
+.module{
+    background: white;
+    border: 1px solid #e8e7ed;
+    border-radius: 20px;
+    padding: 0px 20px;
+    position: absolute;
+    top: 100px;
+    right: 100px;
+    z-index: 100;
+}
+.module>h3{
+    border-bottom: 1px solid #c8c8cd;
+    padding-bottom: 5px;
+}
+.module>u1{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.module>u1>li {
+    list-style-type: none;
+}

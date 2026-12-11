@@ -1,4 +1,4 @@
-function roleCheckMiddleware(role) {
+function roleCheckMiddleware(checkRole) {
   return (req, res, next) => {
     const { role } = req.user;
     if (role != checkRole) {

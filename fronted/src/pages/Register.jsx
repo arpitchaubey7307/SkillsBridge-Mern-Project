@@ -1,6 +1,7 @@
 import { useState } from "react";
 import styles from "./Register.module.css";
 import { useUser } from "../context/UserContext";
+import { useNavigate } from "react-router-dom";
 const Register = () => {
   const { register } = useUser();
   const [isShowPassword, setIsShowPassword] = useState(false);
@@ -17,6 +18,8 @@ const Register = () => {
     setData({ ...data, [name]: value });
   }
 
+  const navigate = useNavigate();
+
   function toggleShowPassword() {
     setIsShowPassword(!isShowPassword);
   }
@@ -28,6 +31,7 @@ const Register = () => {
     console.log(response);
     if (response.success) {
       alert("Registered Successfully");
+      navigate("/login");
     } else {
       alert("Registered Failed");
     }

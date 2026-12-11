@@ -4,6 +4,7 @@ import styles from "./FindWork.module.css";
 import { Search, Bookmark, ArrowUpRight, Clock3, Wallet } from "lucide-react";
 
 import api from "../api/Api.jsx";
+import AddProjectModel from "../components/AddProjectModel.jsx";
 
 const projects = [
   {
@@ -98,6 +99,7 @@ const FindWork = () => {
   useEffect(() => {
     getProjects();
   }, []);
+
   function formatPostdate(createdDate) {
     return createdDate;
   }
@@ -146,11 +148,7 @@ const FindWork = () => {
             <span>Showing 6 projects</span>
           </div>
 
-          <select defaultValue="latest">
-            <option value="latest">Latest First</option>
-            <option value="budget">Highest Budget</option>
-            <option value="proposals">Fewest Proposals</option>
-          </select>
+          <button className={styles.projectList}>Add project</button>
         </section>
 
         {/* Project List */}

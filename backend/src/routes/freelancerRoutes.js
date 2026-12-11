@@ -17,7 +17,7 @@ router.post(
   asyncHandler(authMiddleware),
   asyncHandler(roleCheckMiddleware("client")),
   upload.fields([
-    { name: "profilepic", maxCount: 1 },
+    { name: "profilePic", maxCount: 1 },
     { name: "resume", maxCount: 1 },
   ]),
   asyncHandler(activefreelancer),

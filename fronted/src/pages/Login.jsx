@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./Login.module.css";
 import { useUser } from "../context/UserContext";
+import { useNavigate } from "react-router-dom";
 // import { login } from "../../../backend/src/controllers/authControllers";
 
 const Login = () => {
@@ -9,6 +10,8 @@ const Login = () => {
     email: "",
     password: "",
   });
+  const navigate = useNavigate();
+
   const [isShowPassword, setIsShowPassword] = useState(false);
 
   function handleChange(event) {
@@ -24,6 +27,7 @@ const Login = () => {
     const response = await login(data);
     if (response.success) {
       alert("login Successfully");
+      navigate("/find-work");
     } else {
       alert(response.message);
     }

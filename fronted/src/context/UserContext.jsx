@@ -1,6 +1,6 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import api from "../api/Api.jsx";
-import Login from "./../pages/Login";
+
 const UserContext = createContext();
 
 function UserContextProvider({ children }) {
@@ -37,9 +37,31 @@ function UserContextProvider({ children }) {
       return { success: false, message: err.message };
     }
   }
+  async function getMe() {
+    try {
+      const response = await api.get("/auth/me");
+      if (response.data.success) {
+        setUser(response.data.data);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  }
+  async function logout() {
+    try {
+      const response = await api.post("/auth/logout");
+      console.log(response.data);
+      setUser(null);
+    } catch (err) {
+      console.log(err);
+    }
+  }
+  useEffect(() => {
+    getMe();
+  }, []);
 
   return (
-    <UserContext.Provider value={{ user, setUser, login, register }}>
+    <UserContext.Provider value={{ user, setUser, login, register, logout }}>
       {children}
     </UserContext.Provider>
   );

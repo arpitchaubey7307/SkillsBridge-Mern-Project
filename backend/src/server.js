@@ -19,13 +19,15 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
-app.use(errorMiddleware);
+
+app.use("/uploads", express.static("uploads"));
 app.get("/health", (req, res) => {
   res.send({ success: true, message: "server is running perfectly" });
 });
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/freelancer", freelancerRoutes);
 app.use("/api/v1/projects", projectRoutes);
+app.use(errorMiddleware);
 
 const PORT = process.env.PORT || 4400;
 

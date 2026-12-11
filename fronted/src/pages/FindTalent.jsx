@@ -89,6 +89,10 @@ function FindTalent() {
     setFreelancerData(data);
     setLoading(false);
   }
+  function getprofileImageUrl1(url) {
+    const IMAGE_URL = `${import.meta.env.VITE_API_URL}/uploads/${url}`;
+    return IMAGE_URL;
+  }
   useEffect(() => {
     getFreelancers();
   }, []);
@@ -133,7 +137,7 @@ function FindTalent() {
               </div>
 
               <span className={styles.resultCount}>
-                {freelancers.length} freelancers
+                {freelancerData.length} freelancers
               </span>
             </div>
 
@@ -155,7 +159,12 @@ function FindTalent() {
               {freelancerData.map((freelancer) => (
                 <article className={styles.freelancerCard} key={freelancer._id}>
                   <div className={styles.profileTop}>
-                    <div className={styles.avatar}>{freelancer.initials}</div>
+                    <div className={styles.avatar}>
+                      <img
+                        src={getprofileImageUrl1(freelancer.profilePic)}
+                        alt={freelancer.user?.name + " `s profile image"}
+                      />
+                    </div>
 
                     <div className={styles.profileInfo}>
                       <div className={styles.nameRow}>
@@ -167,7 +176,7 @@ function FindTalent() {
 
                       <div className={styles.location}>
                         <MapPin size={14} />
-                        {freelancer.location}
+                        {freelancer.location || "N/A"}
                       </div>
                     </div>
 
@@ -191,31 +200,20 @@ function FindTalent() {
                   <div className={styles.cardFooter}>
                     <div className={styles.stats}>
                       <span>
-                        <Star size={15} className={styles.star} />
-                        {freelancer.rating}
+                        <BriefcaseBusiness size={15} />
+                        {freelancer.projects?.length} projects
                       </span>
 
                       <span>
                         <BriefcaseBusiness size={15} />
-                        {freelancer.projects} projects
-                      </span>
-
-                      <span
-                        className={
-                          freelancer.available
-                            ? styles.available
-                            : styles.unavailable
-                        }
-                      >
-                        <Clock3 size={14} />
-                        {freelancer.available ? "Available" : "Currently busy"}
+                        {freelancer.experience}
                       </span>
                     </div>
 
                     <div className={styles.actions}>
-                      <strong>{freelancer.hourlyRate}</strong>
+                      <strong>-${freelancer.hourlyRate} /hr</strong>
                       <Link
-                        to={`/freelancer/${freelancer.id}`}
+                        to={`/freelancer/${freelancer._id}`}
                         className={styles.viewButton}
                       >
                         View Profile

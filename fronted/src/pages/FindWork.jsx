@@ -5,6 +5,7 @@ import { Search, Bookmark, ArrowUpRight, Clock3, Wallet } from "lucide-react";
 
 import api from "../api/Api.jsx";
 import AddProjectModel from "../components/AddProjectModel.jsx";
+import { useNavigate } from "react-router-dom";
 
 const projects = [
   {
@@ -88,6 +89,7 @@ const categories = [
 const FindWork = () => {
   const [projectsData, setProjectsData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
   async function getProjects() {
     setLoading(true);
     const response = await api.get("./projects");
@@ -102,6 +104,9 @@ const FindWork = () => {
 
   function formatPostdate(createdDate) {
     return createdDate;
+  }
+  function handleViewDetails(projectId) {
+    navigate(`/project/${projectId}`);
   }
   return (
     <div className={styles.page}>
@@ -169,7 +174,7 @@ const FindWork = () => {
                 <p className={styles.description}>{project.description}</p>
 
                 <div className={styles.skills}>
-                  {project.requiredskills.map((skill) => (
+                  {project.requiredSkills.map((skill) => (
                     <span key={skill}>{skill}</span>
                   ))}
                 </div>
@@ -187,7 +192,8 @@ const FindWork = () => {
               <div className={styles.cardSide}>
                 <button
                   type="button"
-                  className={styles.bookmark}
+                  className={styles.viewBtn}
+                  onClick={() => handleview}
                   aria-label="Bookmark project"
                 >
                   <Bookmark size={19} />
@@ -199,7 +205,11 @@ const FindWork = () => {
                   <small>Fixed Price</small>
                 </div>
 
-                <button type="button" className={styles.viewBtn}>
+                <button
+                  type="button"
+                  className={styles.viewBtn}
+                  onClick={() => handleViewDetails(project._id)}
+                >
                   View Details
                   <ArrowUpRight size={15} />
                 </button>

@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 import {
   ArrowLeft,
@@ -12,27 +12,10 @@ import {
 } from "lucide-react";
 
 import styles from "./ProjectDetails.module.css";
-
-const project = {
-  _id: "PRJ001",
-  title: "Build a Modern E-commerce Website",
-  description: `
-    We are looking for a skilled developer to build a moder and responsive e-commerce website.
-    
-    The website should provide a smooth shopping experience with product browsing, product details, shopping cart and a simple checkout interface. The project should have a clean user interface, well-structured backend and a responsive design that works across desktop and mobile devices.
-    
-    The developer should be able to create a maintainable codebase and integrate the frontend with backend APIs.
-  `,
-  budget: 25000,
-  requiredSkills: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
-  status: "pending",
-  deadline: "2027-01-15",
-  createdAt: "2026-12-01T10:00:00.000Z",
-
-  client: {
-    name: "Rahul Sharma",
-  },
-};
+import { useState } from "react";
+import { useEffect } from "react";
+import api from "./../api/Api";
+import ApplyProjectModel from "../components/ApplyProjectModel";
 
 // Derive category from required skills
 const getCategory = (skills = []) => {
@@ -125,10 +108,38 @@ const getPostedTime = (date) => {
 };
 
 const ProjectDetails = () => {
-  const category = getCategory(project.requiredSkills);
+  const { projectId } = useParams();
+  const [project, setproject] = useState({ requiredSkills: [], client: {} });
+  const category = project.category;
+  const [isModelOpen, setModelOpen] = useState(false);
+
+  async function getProjectData() {
+    try {
+      const response = await api.get(`/projects/${projectId}`);
+      console.log(response);
+      if (response.data?.success) {
+        setproject(response.data?.data);
+      }
+    } catch (err) {
+      console.log(err);
+      alert("error fetching the data");
+    }
+  }
+  function handleApplyProject() {
+    setModelOpen(true);
+  }
+  useEffect(() => {
+    getProjectData();
+  }, []);
 
   return (
     <div className={styles.page}>
+      {isModelOpen && (
+        <ApplyProjectModel
+          setIsModelOpen={setModelOpen}
+          projectId={projectId}
+        />
+      )}
       <main className={styles.container}>
         {/* Back Navigation */}
         <Link to="/find-work" className={styles.backLink}>
@@ -172,9 +183,7 @@ const ProjectDetails = () => {
             <section className={styles.contentCard}>
               <h2>Project Description</h2>
 
-              <div className={styles.description}>
-                {project.description}
-              </div>
+              <div className={styles.description}>{project.description}</div>
             </section>
 
             {/* Required Skills */}
@@ -245,7 +254,11 @@ const ProjectDetails = () => {
                 </div>
               </div>
 
-              <button type="button" className={styles.applyButton}>
+              <button
+                type="button"
+                className={styles.applyButton}
+                onClick={handleApplyProject}
+              >
                 Apply for Project
                 <ArrowLeft className={styles.applyArrow} size={17} />
               </button>
@@ -265,7 +278,7 @@ const ProjectDetails = () => {
                 </div>
 
                 <div>
-                  <strong>{project.client.name}</strong>
+                  <strong>{project.client?.name}</strong>
                   <span>Project Client</span>
                 </div>
               </div>

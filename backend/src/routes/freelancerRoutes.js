@@ -6,6 +6,7 @@ import {
   activefreelancer,
   getfreelancerprofile,
   getAllFreelancers,
+  getMyApplication,
 } from "../controllers/freelancercontrollers.js";
 
 import upload from "./../config/db/upload.js";
@@ -22,6 +23,15 @@ router.post(
   ]),
   asyncHandler(activefreelancer),
 );
-router.get("/:id", asyncHandler(getfreelancerprofile));
+
 router.get("/", asyncHandler(getAllFreelancers));
+
+router.get(
+  "/my-applications",
+  asyncHandler(authMiddleware),
+  asyncHandler(roleCheckMiddleware("freelancer")),
+  asyncHandler(getMyApplication),
+);
+
+router.get("/:id", asyncHandler(getfreelancerprofile));
 export default router;

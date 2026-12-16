@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
 const proposalSchema = new mongoose.Schema(
   {
-    project: { type: mongoose.Schema.Types.ObjectId, ref: "projects" },
-    freelancer: { type: mongoose.Schema.Types.ObjectId, ref: "freelancer" },
-    bioAmout: { type: Number },
+    project: { type: mongoose.Schema.Types.ObjectId, ref: "Projects" },
+    freelancer: { type: mongoose.Schema.Types.ObjectId, ref: "freelancers" },
+    bidAmount: { type: Number },
     completeDays: { type: Number },
     status: {
       type: String,

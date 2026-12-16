@@ -1,5 +1,6 @@
 import freelancerModel from "../models/Freelancer.js";
 import userModel from "../models/User.js";
+import proposalModel from "../models/Proposals.js";
 
 async function activefreelancer(req, res) {
   const { bio, skills, hourlyRate, experience, projects, location, expertise } =
@@ -42,4 +43,20 @@ async function getAllFreelancers(req, res) {
     data: AllFreelancers,
   });
 }
-export { activefreelancer, getfreelancerprofile, getAllFreelancers };
+async function getMyApplication(req, res) {
+  const freelancerId = req.user.freelancer._id;
+  const allApplications = await proposalModel
+    .find({ freelancer: freelancerId })
+    .populate({
+      path: "project",
+      populate: { path: "client" },
+    });
+
+  return res.send({ success: true, message: "success", data: allApplications });
+}
+export {
+  activefreelancer,
+  getfreelancerprofile,
+  getAllFreelancers,
+  getMyApplication,
+};

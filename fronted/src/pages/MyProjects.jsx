@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddProjectModel from "../components/AddProjectModel";
 import styles from "./MyProjects.module.css";
+import api from "../api/Api";
 
 const projects = [
   {
@@ -117,9 +118,43 @@ const stats = [
     color: "green",
   },
 ];
-
 function MyProjects() {
   const [isModelOpen, setIsModelOpen] = useState(false);
+  const [projects, setProjects] = useState([]);
+  async function getProjectsData() {
+    try {
+      const response = await api.get("/projects/my-projects");
+      console.log(response);
+      if (response.data.success) {
+        setProjects(response.data?.data);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  }
+  useEffect(() => {
+    getProjectsData();
+  }, []);
+
+  function getprofileUrl(url) {
+    const IMAGE_URL = `${import.meta.env.VITE_API_URL}/uploads/${url}`;
+    return IMAGE_URL;
+  }
+  async function handleAcceptproposal(projectId, freelancerId) {
+    try {
+      const response = await api.post("/projects/accept", {
+        projectId,
+        freelancerId,
+      });
+      if (response.data?.success) {
+        alert("project Accepted successfully");
+      }
+    } catch (err) {
+      console.log(err);
+      alert("error accepting proposal");
+    }
+  }
+
   return (
     <div className={styles.page}>
       {isModelOpen && (
@@ -233,7 +268,9 @@ function MyProjects() {
                   <div className={styles.projectDetails}>
                     <div>
                       <span>Budget</span>
-                      <strong>₹{project.budget.toLocaleString("en-IN")}</strong>
+                      <strong>
+                        ₹{project.budget?.toLocaleString("en-IN")}
+                      </strong>
                     </div>
 
                     <div>
@@ -288,7 +325,9 @@ function MyProjects() {
                             <div className={styles.applicantTop}>
                               <div className={styles.applicantProfile}>
                                 <img
-                                  src={applicant.freelancer.profilePic}
+                                  src={getprofileUrl(
+                                    applicant.freelancer.profilePic,
+                                  )}
                                   alt={applicant.freelancer.name}
                                 />
 
@@ -308,7 +347,10 @@ function MyProjects() {
                               <div className={styles.bidInfo}>
                                 <span>Proposed Budget</span>
                                 <strong>
-                                  ₹{applicant.bidAmount.toLocaleString("en-IN")}
+                                  ₹
+                                  {applicant?.bidAmount?.toLocaleString(
+                                    "en-IN",
+                                  )}
                                 </strong>
                                 <small>{applicant.completeDays} Days</small>
                               </div>
@@ -331,7 +373,15 @@ function MyProjects() {
                               </span>
 
                               {applicant.status === "pending" && (
-                                <button className={styles.acceptBtn}>
+                                <button
+                                  className={styles.acceptBtn}
+                                  onClick={() =>
+                                    handleAcceptproposal(
+                                      project._id,
+                                      applicant._id,
+                                    )
+                                  }
+                                >
                                   ✓ Accept Applicant
                                 </button>
                               )}

@@ -10,6 +10,8 @@ import {
   getAllProject,
   getprojectDetail,
   applyproject,
+  acceptproposal,
+  markprojectComplete,
 } from "../controllers/projectControllers.js";
 
 const router = express.Router();
@@ -30,5 +32,17 @@ router.post(
   asyncHandler(authMiddleware),
   asyncHandler(roleCheckMiddleware("freelancer")),
   asyncHandler(applyproject),
+);
+router.post(
+  "/accept",
+  asyncHandler(authMiddleware),
+  asyncHandler(roleCheckMiddleware("client")),
+  asyncHandler(acceptproposal),
+);
+router.post(
+  "/mark-complete",
+  asyncHandler(authMiddleware),
+  asyncHandler(roleCheckMiddleware("client")),
+  asyncHandler(markprojectComplete),
 );
 export default router;

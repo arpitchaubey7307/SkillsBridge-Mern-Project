@@ -46,6 +46,16 @@ function AddProjectModel({ setIsModelOpen }) {
       const response = await api.post("/projects", project);
       if (response.data?.success) {
         alert("project Added Successfully");
+        setproject({
+          title: "",
+          description: "",
+          budget: "",
+          category: "",
+          requiredSkills: [],
+          deadline: "",
+          requiredSkillsCurrent: "",
+        });
+        setIsModelOpen(false);
       }
     } catch (err) {
       console.log(err);

@@ -1,5 +1,7 @@
 import ProjectModel from "./../models/Project.js";
 import proposalModel from "./../models/Proposals.js";
+
+import contractModel from "./../models/Contracts.js";
 async function createProject(req, res) {
   const { title, description, budget, requiredSkills, deadline, category } =
     req.body;
@@ -67,11 +69,23 @@ async function getclientProject(req, res) {
   });
 }
 async function getAllProject(req, res) {
-  const getAllProjects = await ProjectModel.find();
+  const page = Number(req.query.page) || 1;
+  const limit = Number(req.query.limit) || 10;
+  const skip = (page - 1) * limit;
+
+  const getAllProjects = await ProjectModel.countDocuments({
+    status: "pending",
+  })
+    .sort({ createdAt: -1 })
+    .skip(skip)
+    .limit(limit);
+  const totalprojects = await ProjectModel.countDocuments();
+  const hasMoreData = totalprojects > page * limit;
   return res.send({
     success: true,
     message: "success",
     data: getAllProjects,
+    pagination: { hasMoreData },
   });
 }
 async function getprojectDetail(req, res) {
@@ -99,6 +113,47 @@ async function applyproject(req, res) {
     data: newproposal,
   });
 }
+async function acceptproposal(req, res) {
+  const { proposalId, freelancerId } = req.body;
+  const { userId } = req.user;
+  const proposalData = await proposalModel.findById(proposalId);
+  const projectId = proposalData.project;
+  await proposalModel.findByIdAndUpdate(projectId, { status: "in-progress" });
+  const newContract = new contractModel({
+    freelancer: freelancerId,
+    client: userId,
+    proposal: proposalId,
+    status: "active",
+    aggredAmount: proposalData.bidAmount,
+  });
+  const newContractData = await newContract.save();
+  proposalData.status = "accept";
+  await proposalData.save();
+  return res.send({
+    success: true,
+    message: "contract created successfully",
+    data: newContractData,
+  });
+}
+async function markprojectComplete(req, res) {
+  const { projectId } = req.body;
+  const projectData = await ProjectModel.findById(projectId);
+  const proposalData = await proposalModel.findOne({
+    project: projectId,
+    status: "accept",
+  });
+  const proposalId = proposalData._id;
+  const contractData = await contractModel.findOne({ proposal: proposalId });
+  contractData.status = "completed";
+  projectData.status = "completed";
+  await projectData.save();
+  await contractData.save();
+
+  return res.send({
+    success: true,
+    message: "project marked as completed successfully",
+  });
+}
 export {
   createProject,
   uploadProject,
@@ -107,4 +162,6 @@ export {
   getAllProject,
   getprojectDetail,
   applyproject,
+  acceptproposal,
+  markprojectComplete,
 };

@@ -1,6 +1,7 @@
 import freelancerModel from "../models/Freelancer.js";
 import userModel from "../models/User.js";
 import proposalModel from "../models/Proposals.js";
+import refreshToken from "../utils/refreshToken.js";
 
 async function activefreelancer(req, res) {
   const { bio, skills, hourlyRate, experience, projects, location, expertise } =
@@ -20,7 +21,18 @@ async function activefreelancer(req, res) {
     expertise,
   });
   const newfreelancerdata = await newfreelancer.save();
-  await userModel.findByIdAndUpdate(userId, { role: "freelancer" });
+  const newUserData = await userModel.findByIdAndUpdate(
+    userId,
+    { role: "freelancer" },
+    { returnDocument: "after" },
+  );
+  const jwtPayload = {
+    name: newUserData.name,
+    email: newUserData.email,
+    userId: newUserData._id,
+    role: newUserData.role,
+  };
+  refreshToken(jwtPayload, res);
   return res.send({
     success: true,
     message: "freelancer account created successfully",

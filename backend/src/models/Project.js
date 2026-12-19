@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 const ProjectSchema = new mongoose.Schema(
   {
     client: { type: mongoose.Schema.Types.ObjectId, ref: "users" },
-    title: { type: String, require: true },
+    title: { type: String, required: true },
     description: { type: String },
     budget: { type: Number },
     category: { type: String },

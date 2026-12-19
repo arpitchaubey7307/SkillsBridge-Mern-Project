@@ -2,6 +2,7 @@ import { useState } from "react";
 import styles from "./BecomeFreelancer.module.css";
 import { X } from "lucide-react";
 import api from "../api/Api";
+import { useNavigate } from "react-router-dom";
 
 const BecomeFreelancer = () => {
   const [data, setData] = useState({
@@ -15,6 +16,7 @@ const BecomeFreelancer = () => {
     projects: [{ link: "", details: "" }],
     resume: null,
   });
+  const navigate = useNavigate();
 
   function handleChange(event) {
     const { value, name } = event.target;
@@ -80,6 +82,7 @@ const BecomeFreelancer = () => {
     }
 
     console.log(response);
+    navigate("/find-work");
   }
   return (
     <div className={styles.page}>

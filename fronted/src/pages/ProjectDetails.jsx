@@ -16,6 +16,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import api from "./../api/Api";
 import ApplyProjectModel from "../components/ApplyProjectModel";
+import { useUser } from "../context/UserContext";
 
 // Derive category from required skills
 const getCategory = (skills = []) => {
@@ -112,6 +113,7 @@ const ProjectDetails = () => {
   const [project, setproject] = useState({ requiredSkills: [], client: {} });
   const category = project.category;
   const [isModelOpen, setModelOpen] = useState(false);
+  const { user } = useUser();
 
   async function getProjectData() {
     try {
@@ -126,6 +128,11 @@ const ProjectDetails = () => {
     }
   }
   function handleApplyProject() {
+    const role = user?.role;
+    if (role != "freelancer") {
+      alert("become freelancer in order to apply");
+      return;
+    }
     setModelOpen(true);
   }
   useEffect(() => {

@@ -151,8 +151,8 @@ function AddProjectModel({ setIsModelOpen }) {
             />
             <div className={styles.requiredSkillsContainer}>
               {project.requiredSkills.map((skill, index) => (
-                <div key={index}>
-                  <span key={index}></span>
+                <div>
+                  <span key={index}> {skill} </span>
                   <X
                     className={styles.removeSkill}
                     onClick={() => removeSkill(index)}

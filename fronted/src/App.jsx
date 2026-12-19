@@ -53,9 +53,11 @@ function App() {
           <Route
             path="/become-freelancer"
             element={
-              <RoleBasedprojectRoutes allowedRoles={["client"]}>
-                <BecomeFreelancer />
-              </RoleBasedprojectRoutes>
+              // <RoleBasedprojectRoutes allowedRoles={["client"]}>
+              //   {" "}
+              //   <BecomeFreelancer />
+              // </RoleBasedprojectRoutes>
+              <BecomeFreelancer />
             }
           />
 

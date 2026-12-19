@@ -4,8 +4,8 @@ import styles from "./FindWork.module.css";
 import { Search, Bookmark, ArrowUpRight, Clock3, Wallet } from "lucide-react";
 
 import api from "../api/Api.jsx";
-import AddProjectModel from "../components/AddProjectModel.jsx";
-import { useNavigate } from "react-router-dom";
+// import AddProjectModel from "../components/AddProjectModel.jsx";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 const projects = [
   {
@@ -79,7 +79,7 @@ const projects = [
 ];
 
 const categories = [
-  "All Projects",
+  "All",
   "Web Development",
   "UI/UX Design",
   "Mobile Development",
@@ -89,11 +89,17 @@ const categories = [
 const FindWork = () => {
   const [projectsData, setProjectsData] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [pagination, setpagination] = useState({ page: 1, hasMoreData: false });
+  const [pagination, setpagination] = useState({ page: 1, hasMoreData: true });
+  const [query, setQuery] = useSearchParams();
+  const searchQuery = query.get("search") || "";
+  const categoryQuery = query.get("category") || "All";
+  const [SearchInput, setSearchInput] = useState("");
   const navigate = useNavigate();
   async function getProjects() {
     setLoading(true);
-    const response = await api.get(`/projects?page=${pagination.page}`);
+    const response = await api.get(
+      `/projects?page=${pagination.page} &${query.toString()}`,
+    );
     const data = response.data.data;
     const paginationData = response.data?.pagination;
     console.log(data);
@@ -104,15 +110,41 @@ const FindWork = () => {
   function handleLoadMoreprojects() {
     setpagination({ ...pagination, page: pagination.page + 1 });
   }
+  async function getProjectAfterQuery() {
+    setLoading(true);
+    const response = await api.get(
+      `/projects?page=${pagination.page} &${query.toString()}`,
+    );
+    const data = response.data.data;
+    const paginationData = response.data?.pagination;
+    console.log(data);
+    setProjectsData(data);
+    setpagination({ ...pagination, hasMoreData: paginationData.hasMoreData });
+    setLoading(false);
+  }
   useEffect(() => {
     getProjects();
   }, [pagination.page]);
+
+  useEffect(() => {
+    getProjectAfterQuery();
+  }, [query]);
 
   function formatPostdate(createdDate) {
     return createdDate;
   }
   function handleViewDetails(projectId) {
     navigate(`/project/${projectId}`);
+  }
+  function handleSearchQueryChange() {
+    query.set("search", SearchInput);
+    setpagination({ page: 1, hasMoreData: true });
+    setQuery(query);
+  }
+  function handleSearchCategoryChange(newCategory) {
+    query.set("category", newCategory);
+    setpagination({ page: 1, hasMoreData: true });
+    setQuery(query);
   }
   return (
     <div className={styles.page}>
@@ -133,9 +165,13 @@ const FindWork = () => {
             <input
               type="text"
               placeholder="Search projects, skills or keywords..."
+              value={SearchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
             />
 
-            <button type="button">Search</button>
+            <button type="button" onChange={handleSearchQueryChange}>
+              Search
+            </button>
           </div>
         </section>
 
@@ -145,7 +181,8 @@ const FindWork = () => {
             <button
               key={category}
               type="button"
-              className={index === 0 ? styles.activeCategory : ""}
+              className={categoryQuery == category ? styles.activeCategory : ""}
+              onClick={() => handleSearchQueryChange(category)}
             >
               {category}
             </button>
@@ -156,10 +193,8 @@ const FindWork = () => {
         <section className={styles.projectsHeader}>
           <div>
             <h2>Available Projects</h2>
-            <span>Showing 6 projects</span>
+            <span>Showing {projectsData.length} projects</span>
           </div>
-
-          <button className={styles.projectList}>Add project</button>
         </section>
 
         {/* Project List */}
@@ -198,8 +233,8 @@ const FindWork = () => {
               <div className={styles.cardSide}>
                 <button
                   type="button"
-                  className={styles.viewBtn}
-                  onClick={() => handleview}
+                  className={styles.bookmark}
+                  // onClick={() => handleview}
                   aria-label="Bookmark project"
                 >
                   <Bookmark size={19} />

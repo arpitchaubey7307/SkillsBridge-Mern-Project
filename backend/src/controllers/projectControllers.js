@@ -2,6 +2,7 @@ import ProjectModel from "./../models/Project.js";
 import proposalModel from "./../models/Proposals.js";
 
 import contractModel from "./../models/Contracts.js";
+
 async function createProject(req, res) {
   const { title, description, budget, requiredSkills, deadline, category } =
     req.body;
@@ -71,20 +72,30 @@ async function getclientProject(req, res) {
 async function getAllProject(req, res) {
   const page = Number(req.query.page) || 1;
   const limit = Number(req.query.limit) || 10;
+  const search = req.query.search;
+  const category = req.query.category;
+  const filter = { status: "pending" };
+  if (search) {
+    filter.title = { $regex: search, $options: "i" };
+  }
+  if (category && category != "All") {
+    filter.category = category;
+  }
   const skip = (page - 1) * limit;
 
-  const getAllProjects = await ProjectModel.countDocuments({
-    status: "pending",
-  })
+  const allProjects = await ProjectModel.find(filter)
     .sort({ createdAt: -1 })
     .skip(skip)
     .limit(limit);
-  const totalprojects = await ProjectModel.countDocuments();
+
+  const totalprojects = await ProjectModel.countDocuments({
+    status: "pending",
+  });
   const hasMoreData = totalprojects > page * limit;
   return res.send({
     success: true,
     message: "success",
-    data: getAllProjects,
+    data: allProjects,
     pagination: { hasMoreData },
   });
 }

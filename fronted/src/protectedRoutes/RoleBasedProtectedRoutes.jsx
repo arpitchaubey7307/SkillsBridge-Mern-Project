@@ -1,10 +1,10 @@
 import React from "react";
 import { useUser } from "../context/UserContext";
 import { Navigate } from "react-router-dom";
-function RoleBasedprojectRoutes({ role = [], children }) {
+function RoleBasedprojectRoutes({ allowedRoles = [], children }) {
   const { user } = useUser();
   const isAuthorized = allowedRoles.includes(user?.role);
-  if (isFreelancer) {
+  if (isAuthorized) {
     return children;
   }
   return <Navigate to="/login" />;

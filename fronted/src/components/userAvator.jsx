@@ -32,15 +32,18 @@ function UserAvatar() {
       </div>
       {isShowModel && (
         <div className={styles.module}>
-          <h3> Welcome User1</h3>
+          <h3>
+            {" "}
+            Welcome {user?.name}({user.role}){" "}
+          </h3>
           <ul>
             {user.role == "client" ? (
               <li>
-                <Link to="/my-project">My Project</Link>
+                <Link to="/my-projects">My Project</Link>
               </li>
             ) : (
               <li>
-                <Link to="/my-applications">My Applications</Link>
+                <Link to="/my-applications">My Application</Link>
               </li>
             )}
             <button

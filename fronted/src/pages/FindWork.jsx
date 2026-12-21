@@ -3,7 +3,7 @@ import styles from "./FindWork.module.css";
 
 import { Search, Bookmark, ArrowUpRight, Clock3, Wallet } from "lucide-react";
 
-import api from "../api/Api.jsx";
+import api from "../api/api.jsx";
 // import AddProjectModel from "../components/AddProjectModel.jsx";
 import { useNavigate, useSearchParams } from "react-router-dom";
 

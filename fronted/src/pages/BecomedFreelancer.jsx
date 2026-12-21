@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./BecomeFreelancer.module.css";
 import { X } from "lucide-react";
-import api from "../api/Api";
+import api from "../api/api";
 import { useNavigate } from "react-router-dom";
 
 const BecomeFreelancer = () => {

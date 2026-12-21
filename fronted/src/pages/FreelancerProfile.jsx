@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "./FreelancerProfile.module.css";
 import { useParams } from "react-router-dom";
-import api from "../api/Api";
+import api from "../api/api";
 
 function FreelancerProfile() {
   const { id } = useParams();

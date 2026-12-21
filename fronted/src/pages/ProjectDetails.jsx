@@ -14,7 +14,7 @@ import {
 import styles from "./ProjectDetails.module.css";
 import { useState } from "react";
 import { useEffect } from "react";
-import api from "./../api/Api";
+import api from "./../api/api";
 import ApplyProjectModel from "../components/ApplyProjectModel";
 import { useUser } from "../context/UserContext";
 

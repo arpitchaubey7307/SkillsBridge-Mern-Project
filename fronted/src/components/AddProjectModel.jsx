@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./AddProjectModel.module.css";
 import { X } from "lucide-react";
-import api from "../api/Api";
+import api from "../api/api";
 const categories = [
   "Web Development",
   "UI/UX Design",

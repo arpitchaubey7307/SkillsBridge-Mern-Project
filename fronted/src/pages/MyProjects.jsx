@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import AddProjectModel from "../components/AddProjectModel";
 import styles from "./MyProjects.module.css";
-import api from "../api/Api";
+import api from "../api/api";
 
 const projects = [
   {

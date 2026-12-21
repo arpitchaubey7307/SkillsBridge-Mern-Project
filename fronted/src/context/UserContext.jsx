@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import api from "../api/Api.jsx";
+import api from "../api/api.jsx";
 
 const UserContext = createContext();
 

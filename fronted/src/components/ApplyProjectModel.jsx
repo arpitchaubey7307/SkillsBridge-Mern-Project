@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import styles from "./ApplyProjectModel.module.css";
 import { useState } from "react";
-import api from "../api/Api";
+import api from "../api/api";
 
 function ApplyProjectModel({ projectId, setIsModelOpen }) {
   const [project, setProject] = useState({
